@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معهد الدلتا CRM</title>
+<link rel="icon" href="img/download.jpg">
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<!--start log in-->
+<div id="login-screen">
+  <div class="login-orb" style="width:180px;height:180px;top:5%;left:3%;animation-delay:0s"></div>
+  <div class="login-orb" style="width:100px;height:100px;top:18%;left:35%;animation-delay:2s"></div>
+  <div class="login-orb" style="width:130px;height:130px;bottom:8%;right:5%;animation-delay:1.2s"></div>
+  <div class="login-orb" style="width:70px;height:70px;bottom:28%;right:30%;animation-delay:3s"></div>
+
+  <div class="login-box">
+    <div class="login-brand">
+    <img src="img/download.jpg" class="login-logo">
+      <h2>معهد الدلتا</h2>
+      <p>نظام إدارة علاقات العملاء CRM</p>
+    </div>
+
+   
+
+    <!-- Login form -->
+    <div id="lwrap-login">
+      <div class="login-error" id="login-err"><i class="fas fa-exclamation-circle"></i><span id="login-err-msg">بيانات غير صحيحة</span></div>
+      <div class="lfield">
+        <label>البريد الإلكتروني</label>
+        <div class="linput"><i class="fas fa-envelope"></i><input type="email" id="l-email" placeholder="admin@delta.edu.eg" value="admin@delta.edu.eg"></div>
+      </div>
+      <div class="lfield">
+        <label>كلمة المرور</label>
+        <div class="linput"><i class="fas fa-lock"></i><input type="password" id="l-pass" placeholder="••••••••" value="123456"><i class="fas fa-eye eye" onclick="toggleEye('l-pass',this)"></i></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:16px">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--t2)"><input type="checkbox" checked> تذكرني</label>
+        <a style="color:var(--p);font-weight:600;cursor:pointer" onclick="toast('تم إرسال رابط الاستعادة','ok')">نسيت كلمة المرور؟</a>
+      </div>
+      <button class="btn-login" id="login-btn" onclick="doLogin()"><i class="fas fa-sign-in-alt"></i> دخول</button>
+      
+    </div>
+    <!-- Register form -->
+     
+    
+
+    <div style="text-align:center;margin-top:18px;font-size:11.5px;color:var(--t3)"></div>
+  </div>
+</div>
+
+<!--end log in-->
+
+<!---start navigtion-->
+<aside class="sidebar">
+  <div class="sb-logo">
+    <img src="img/download.jpg" class="sb-logo-icon">
+    <div class="sb-logo-text"><h2>معهد الدلتا</h2><span></span></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">
+      <div class="sb-section-title">الرئيسية</div>
+      <div class="nav-item on" data-page="dashboard"><i class="fas fa-th-large"></i> لوحة التحكم</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-title">إدارة الأعمال</div>
+      <div class="nav-item" data-page="customers"><i class="fas fa-users"></i> العملاء <span class="nav-badge" id="nb-customers">0</span></div>
+      <div class="nav-item" data-page="deals"><i class="fas fa-handshake"></i>الصفقات</div>
+      <div class="nav-item" data-page="complaints"><i class="fas fa-exclamation-circle"></i> الشكاوي <span class="nav-badge" id="nb-complaints">0</span></div>
+      <div class="nav-item" data-page="tasks"><i class="fas fa-tasks"></i> المهام</div>
+      <div class="nav-item" data-page="team"><i class="fas fa-user-tie"></i> أداء الفريق</div>
+    </div>
+    <div class="sb-section">
+      <div class="sb-section-title">الإدارة</div>
+      <div class="nav-item" data-page="users"><i class="fas fa-user-cog"></i> المستخدمون</div>
+      <div class="nav-item" data-page="notifications"><i class="fas fa-bell"></i> الإشعارات <span class="nav-badge" id="nb-notifs">0</span></div>
+      <div class="nav-item" data-page="analytics"><i class="fas fa-chart-bar"></i> التحليلات والتقارير</div>
+      <div class="nav-item" data-page="settings"><i class="fas fa-cog"></i> الإعدادات</div>
+    </div>
+  </nav>
+  <div class="sb-footer">
+    <div class="sb-avatar" id="sb-av">أ</div>
+    <div class="sb-user-info"><h4 id="sb-name">أحمد المدير</h4><span id="sb-role">مدير النظام</span></div>
+    <button class="sb-logout" onclick="doLogout()" title="تسجيل خروج"><i class="fas fa-sign-out-alt"></i></button>
+  </div>
+</aside>
+<!---end navigtion-->
+لا
+<!---start main content-->
+<div class="main">
+  <header class="header">
+    <div class="header-title"><h1 id="page-title">لوحة التحكم</h1><p id="page-sub">نظرة عامة على أداء المعهد</p></div>
+    <div class="header-actions">
+      <div class="hdr-search"><i class="fas fa-search"></i><input type="search" placeholder="البحث" id="global-search"></div>
+      <div class="hdr-btn" onclick="toggleNotifPanel()" title="الإشعارات"><i class="fas fa-bell"></i><div class="notif-dot" id="notif-dot" style="display:none"></div></div>
+      <div class="hdr-btn" onclick="navigate('settings')" title="الإعدادات"><i class="fas fa-cog"></i></div>
+      <div class="hdr-avatar" id="hdr-av">أ</div>
+    </div>
+  </header>
+
+  <!-- ════ PAGE: DASHBOARD ════ -->
+  <div class="page on" id="page-dashboard">
+    <div class="sec-header">
+      <div><div class="sec-title">لوحة التحكم</div><div class="sec-sub">نظرة عامة على أداء معهد الدلتا</div></div>
+      <button class="btn btn-primary btn-sm" onclick="refreshDash()"><i class="fas fa-sync-alt"></i> تحديث</button>
+    </div>
+
+    <div class="stats-grid" id="dash-stats"></div>
+
+    <div class="quick-grid">
+      <div class="quick-card" onclick="navigate('customers');setTimeout(openAddCustomer,200)"><i class="fas fa-user-plus"></i><span>إضافة عميل</span></div>
+      <div class="quick-card" onclick="navigate('deals');setTimeout(openAddDeal,200)"><i class="fas fa-handshake"></i><span>صفقة جديدة</span></div>
+      <div class="quick-card" onclick="navigate('complaints');setTimeout(openAddComplaint,200)"><i class="fas fa-plus-circle"></i><span>شكوى جديدة</span></div>
+      <div class="quick-card" onclick="navigate('tasks');setTimeout(openAddTask,200)"><i class="fas fa-clipboard-plus"></i><span>مهمة جديدة</span></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card">
+        <div class="card-head"><div class="card-title"><i class="fas fa-chart-line"></i> نشاط العملاء الشهري</div></div>
+        <div class="card-body"><div class="chart-box"><canvas id="dashChart"></canvas></div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title"><i class="fas fa-clock"></i> آخر النشاطات</div></div>
+        <div class="card-body" id="dash-activity"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="card-head"><div class="card-title"><i class="fas fa-user-clock"></i> أحدث العملاء</div><button class="btn btn-outline btn-sm" onclick="navigate('customers')">عرض الكل</button></div>
+      <div class="tbl-wrap"><table><thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>النوع</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="dash-cust-tbl"></tbody></table></div>
+    </div>
+  </div>
+
+  <!-- ════ PAGE: CUSTOMERS ════ -->
+  <div class="page" id="page-customers">
+    <div class="sec-header">
+      <div><div class="sec-title">إدارة العملاء</div><div class="sec-sub">إضافة ومتابعة بيانات العملاء</div></div>
+      <button class="btn btn-primary" onclick="openAddCustomer()"><i class="fas fa-user-plus"></i> إضافة عميل</button>
+    </div>
+    <div class="filter-bar">
+      <div class="hdr-search" style="min-width:270px"><i class="fas fa-search"></i><input placeholder="بحث عن عميل..." id="cust-search" oninput="renderCustomers()"></div>
+      <select class="fsel" id="cust-status" onchange="renderCustomers()"><option value="">كل الحالات</option><option>نشط</option><option>معلق</option><option>مغلق</option></select>
+      <select class="fsel" id="cust-type" onchange="renderCustomers()"><option value="">كل الأنواع</option><option>طالب</option><option>ولي أمر</option><option>شركة</option></select>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table><thead><tr><th>#</th><th>الاسم</th><th>الهاتف</th><th>البريد</th><th>النوع</th><th>الحالة</th><th>آخر تواصل</th><th>إجراءات</th></tr></thead>
+        <tbody id="cust-tbl"></tbody></table>
+      </div>
+      <div class="tbl-footer"><span id="cust-count" style="font-size:12.5px;color:var(--t3)"></span><div id="cust-pagination" style="display:flex;gap:5px"></div></div>
+    </div>
+  </div>
+
+  <!-- ════ PAGE: DEALS ════ -->
+  <div class="page" id="page-deals">
+    <div class="sec-header">
+      <div><div class="sec-title">إدارة الصفقات</div><div class="sec-sub">متابعة الصفقات في كل مراحلها</div></div>
+      <div style="display:flex;gap:8px">
+        <div class="tabs" style="margin-bottom:0">
+          <button class="tab-btn on" onclick="switchDealsView('kanban',this)"><i class="fas fa-columns"></i>الصفقات</button>
+          <button class="tab-btn" onclick="switchDealsView('table',this)"><i class="fas fa-list"></i> جدول</button>
+        </div>
+        <button class="btn btn-primary" onclick="openAddDeal()"><i class="fas fa-plus"></i> صفقة جديدة</button>
+      </div>
+    </div>
+
+    <!-- Stats row -->
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:18px" id="deals-stats"></div>
+
+    <!-- Kanban view -->
+    <div id="deals-kanban-view">
+      <div class="deal-kanban" id="deals-kanban"></div>
+    </div>
+
+    <!-- Table view -->
+    <div id="deals-table-view" style="display:none">
+      <div class="filter-bar">
+        <div class="hdr-search" style="min-width:260px"><i class="fas fa-search"></i><input placeholder="بحث..." class="form-control " id="deal-search" oninput="renderDealsTable()"></div>
+        <select class="fsel" id="deal-stage" onchange="renderDealsTable()"><option value="">كل المراحل</option><option>جديدة</option><option>تفاوض</option><option>اقتراح</option><option>مكتملة</option><option>خسرنا</option></select>
+      </div>
+      <div class="card"><div class="tbl-wrap">
+        <table><thead><tr><th>#</th><th>الصفقة</th><th>العميل</th><th>القيمة</th><th>المرحلة</th><th>احتمال</th><th>المسؤول</th><th>إجراءات</th></tr></thead>
+        <tbody id="deals-tbl"></tbody></table>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- ════ PAGE: COMPLAINTS ════ -->
+  <div class="page" id="page-complaints">
+    <div class="sec-header">
+      <div><div class="sec-title">إدارة الشكاوي</div><div class="sec-sub">متابعة ومعالجة شكاوي العملاء</div></div>
+      <button class="btn btn-primary" onclick="openAddComplaint()"><i class="fas fa-plus"></i> شكوى جديدة</button>
+    </div>
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:18px" id="comp-stats"></div>
+    <div class="filter-bar">
+      <div class="hdr-search" style="min-width:260px"><i class="fas fa-search"></i><input placeholder="بحث..." id="comp-search" oninput="renderComplaints()"></div>
+      <select class="fsel" id="comp-status" onchange="renderComplaints()"><option value="">كل الحالات</option><option>مفتوحة</option><option>قيد المعالجة</option><option>محلولة</option><option>مغلقة</option></select>
+      <select class="fsel" id="comp-priority" onchange="renderComplaints()"><option value="">كل الأولويات</option><option>عالية</option><option>متوسطة</option><option>منخفضة</option></select>
+    </div>
+    <div class="card"><div class="tbl-wrap">
+      <table><thead><tr><th>#</th><th>العميل</th><th>الموضوع</th><th>الأولوية</th><th>المسؤول</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead>
+      <tbody id="comp-tbl"></tbody></table>
+    </div></div>
+  </div>
+
+  <!-- ════ PAGE: TASKS ════ -->
+  <div class="page" id="page-tasks">
+    <div class="sec-header">
+      <div><div class="sec-title">إدارة المهام</div><div class="sec-sub">توزيع ومتابعة مهام الفريق</div></div>
+      <button class="btn btn-primary" onclick="openAddTask()"><i class="fas fa-plus"></i> مهمة جديدة</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn on" onclick="filterTasks('all',this)">الكل</button>
+      <button class="tab-btn" onclick="filterTasks('pending',this)">معلقة</button>
+      <button class="tab-btn" onclick="filterTasks('inprogress',this)">جارية</button>
+      <button class="tab-btn" onclick="filterTasks('done',this)">مكتملة</button>
+    </div>
+    <div id="tasks-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"></div>
+  </div>
+
+  <!-- ════ PAGE: TEAM ════ -->
+  <div class="page" id="page-team">
+    <div class="sec-header">
+      <div><div class="sec-title">أداء الفريق</div><div class="sec-sub">متابعة أداء أعضاء فريق العمل</div></div>
+    </div>
+    <div class="team-grid" id="team-grid"></div>
+  </div>
+
+  <!-- ════ PAGE: USERS ════ -->
+  <div class="page" id="page-users">
+    <div class="sec-header">
+      <div><div class="sec-title">إدارة المستخدمين</div><div class="sec-sub">إضافة وإدارة صلاحيات المستخدمين</div></div>
+      <button class="btn btn-primary" onclick="openAddUser()"><i class="fas fa-user-plus"></i> إضافة مستخدم</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn on" onclick="showUsersTab('list',this)">قائمة المستخدمين</button>
+      <button class="tab-btn" onclick="showUsersTab('perms',this)">الصلاحيات</button>
+    </div>
+    <div id="users-list-tab">
+      <div class="card"><div class="tbl-wrap">
+        <table><thead><tr><th>#</th><th>الاسم</th><th>البريد</th><th>الدور</th><th>الحالة</th><th>آخر دخول</th><th>إجراءات</th></tr></thead>
+        <tbody id="users-tbl"></tbody></table>
+      </div></div>
+    </div>
+    <div id="users-perms-tab" style="display:none">
+      <div class="card">
+        <div class="card-head"><div class="card-title"><i class="fas fa-shield-alt"></i> الصلاحيات حسب الدور</div>
+          <select class="fsel" id="perm-role-sel" onchange="renderPerms()"><option value="admin">مدير النظام</option><option value="supervisor">مشرف</option><option value="employee">موظف</option><option value="support">دعم فني</option></select>
+        </div>
+        <div class="card-body" id="perms-container"></div>
+        <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px">
+          <button class="btn btn-outline btn-sm">إعادة تعيين</button>
+          <button class="btn btn-primary btn-sm" onclick="toast('تم حفظ الصلاحيات ✓','ok')"><i class="fas fa-save"></i> حفظ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ PAGE: NOTIFICATIONS ════ -->
+  <div class="page" id="page-notifications">
+    <div class="sec-header">
+      <div><div class="sec-title">الإشعارات والتنبيهات</div><div class="sec-sub">متابعة كل أحداث النظام</div></div>
+      <button class="btn btn-outline btn-sm" onclick="markAllRead()"><i class="fas fa-check-double"></i> تعليم الكل كمقروء</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn on" onclick="filterNotifs('all',this)">الكل</button>
+      <button class="tab-btn" onclick="filterNotifs('unread',this)">غير مقروءة</button>
+      <button class="tab-btn" onclick="filterNotifs('customers',this)">عملاء</button>
+      <button class="tab-btn" onclick="filterNotifs('deals',this)">صفقات</button>
+      <button class="tab-btn" onclick="filterNotifs('complaints',this)">شكاوي</button>
+      <button class="tab-btn" onclick="filterNotifs('tasks',this)">مهام</button>
+    </div>
+    <div class="card" id="notif-page-list"></div>
+  </div>
+
+  <!-- ════ PAGE: ANALYTICS ════ -->
+  <div class="page" id="page-analytics">
+    <div class="sec-header">
+      <div><div class="sec-title">التحليلات والتقارير</div><div class="sec-sub">تحليل شامل لأداء المعهد</div></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-outline btn-sm" onclick="toast('جاري التصدير...','ok')"><i class="fas fa-download"></i> PDF</button>
+        <button class="btn btn-primary btn-sm" onclick="toast('جاري التصدير...','ok')"><i class="fas fa-file-excel"></i> Excel</button>
+      </div>
+    </div>
+    <div class="stats-grid" id="analytics-stats" style="margin-bottom:20px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px">
+      <div class="card"><div class="card-head"><div class="card-title"><i class="fas fa-chart-bar"></i> العملاء الجدد شهرياً</div></div><div class="card-body"><div class="chart-box"><canvas id="anChart1"></canvas></div></div></div>
+      <div class="card"><div class="card-head"><div class="card-title"><i class="fas fa-chart-pie"></i> توزيع الشكاوي</div></div><div class="card-body"><div class="chart-box"><canvas id="anChart2"></canvas></div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+      <div class="card"><div class="card-head"><div class="card-title"><i class="fas fa-chart-line"></i> الصفقات شهرياً</div></div><div class="card-body"><div class="chart-box-sm"><canvas id="anChart3"></canvas></div></div></div>
+      <div class="card"><div class="card-head"><div class="card-title"><i class="fas fa-chart-doughnut"></i> حالة المهام</div></div><div class="card-body"><div class="chart-box-sm"><canvas id="anChart4"></canvas></div></div></div>
+    </div>
+  </div>
+
+  <!-- ════ PAGE: SETTINGS ════ -->
+  <div class="page" id="page-settings">
+    <div class="sec-header">
+      <div><div class="sec-title">الإعدادات</div><div class="sec-sub">تخصيص النظام والحساب الشخصي</div></div>
+      <button class="btn btn-primary btn-sm" onclick="toast('تم حفظ الإعدادات ✓','ok')"><i class="fas fa-save"></i> حفظ</button>
+    </div>
+    <div class="sett-grid">
+      <div class="sett-nav">
+        <div class="sett-nav-item on" onclick="showSettPanel('profile',this)"><i class="fas fa-user-circle"></i> الملف الشخصي</div>
+        <div class="sett-nav-item" onclick="showSettPanel('security',this)"><i class="fas fa-shield-alt"></i> الأمان</div>
+        <div class="sett-nav-item" onclick="showSettPanel('appearance',this)"><i class="fas fa-palette"></i> المظهر</div>
+        <div class="sett-nav-item" onclick="showSettPanel('notif-sett',this)"><i class="fas fa-bell"></i> الإشعارات</div>
+        <div class="sett-nav-item" onclick="showSettPanel('system',this)"><i class="fas fa-sliders-h"></i> النظام</div>
+        <div class="sett-nav-item" onclick="showSettPanel('about',this)"><i class="fas fa-info-circle"></i> عن النظام</div>
+      </div>
+      <div>
+        <div class="sett-panel on" id="sp-profile">
+          <div class="sett-section"><div class="sett-sh"><h3><i class="fas fa-user-circle"></i> المعلومات الشخصية</h3></div>
+            <div class="sett-body"><div class="form-grid">
+              <div class="fgroup"><label>الاسم الكامل</label><input class="fcontrol" id="sp-name" value=""></div>
+              <div class="fgroup"><label>البريد الإلكتروني</label><input class="fcontrol" id="sp-email" value="admin@delta.edu.eg"></div>
+              <div class="fgroup"><label>رقم الهاتف</label><input class="fcontrol" id="sp-phone" value="01011111111"></div>
+              <div class="fgroup"><label>الدور</label><input class="fcontrol" value="مدير النظام" disabled style="opacity:.6"></div>
+              <div class="fgroup form-full"><label>نبذة شخصية</label><textarea class="fcontrol">مدير نظام معهد الدلتا العالي لنظم المعلومات</textarea></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="sett-panel" id="sp-security">
+          <div class="sett-section"><div class="sett-sh"><h3><i class="fas fa-key"></i> تغيير كلمة المرور</h3></div>
+            <div class="sett-body" style="max-width:440px;display:flex;flex-direction:column;gap:13px">
+              <div class="fgroup"><label>كلمة المرور الحالية</label><input type="password" class="fcontrol" placeholder="••••••••"></div>
+              <div class="fgroup"><label>كلمة المرور الجديدة</label><input type="password" class="fcontrol" placeholder="••••••••"></div>
+              <div class="fgroup"><label>تأكيد كلمة المرور</label><input type="password" class="fcontrol" placeholder="••••••••"></div>
+              <button class="btn btn-primary" style="width:fit-content" onclick="toast('تم تغيير كلمة المرور ✓','ok')"><i class="fas fa-save"></i> تحديث</button>
+            </div>
+          </div>
+          <div class="sett-section"><div class="sett-sh"><h3><i class="fas fa-shield-alt"></i> خيارات الأمان</h3></div>
+            <div class="sett-body">
+              <div class="sett-row"><div class="sett-row-info"><h4>المصادقة الثنائية</h4><p>حماية إضافية عند الدخول</p></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+              <div class="sett-row"><div class="sett-row-info"><h4>تسجيل جميع الأنشطة</h4><p>تتبع كل عمليات النظام</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+              <div class="sett-row"><div class="sett-row-info"><h4>انتهاء الجلسة تلقائياً</h4><p>بعد 30 دقيقة من عدم النشاط</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+            </div>
+          </div>
+        </div>
+        <div class="sett-panel" id="sp-appearance">
+          <div class="sett-section"><div class="sett-sh"><h3><i class="fas fa-palette"></i> الألوان والمظهر</h3></div>
+            <div class="sett-body">
+              <div class="sett-row" style="flex-direction:column;align-items:flex-start;gap:11px">
+                <div class="sett-row-info"><h4>لون النظام الرئيسي</h4><p>اختر اللون المفضل لك</p></div>
+                <div class="color-row">
+                  <div class="cswatch on" style="background:#1565C0" onclick="setColor(this,'#1565C0')"></div>
+                  <div class="cswatch" style="background:#0277BD" onclick="setColor(this,'#0277BD')"></div>
+                  <div class="cswatch" style="background:#2E7D32" onclick="setColor(this,'#2E7D32')"></div>
+                  <div class="cswatch" style="background:#7B1FA2" onclick="setColor(this,'#7B1FA2')"></div>
+                  <div class="cswatch" style="background:#C62828" onclick="setColor(this,'#C62828')"></div>
+                  <div class="cswatch" style="background:#E65100" onclick="setColor(this,'#E65100')"></div>
+                  <div class="cswatch" style="background:#00695C" onclick="setColor(this,'#00695C')"></div>
+                  <div class="cswatch" style="background:#37474F" onclick="setColor(this,'#37474F')"></div>
+                </div>
+              </div>
+              <div class="sett-row"><div class="sett-row-info"><h4>حجم الخط</h4></div><select class="fsel"><option>صغير</option><option selected>متوسط</option><option>كبير</option></select></div>
+              <div class="sett-row"><div class="sett-row-info"><h4>تحريكات الواجهة</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+            </div>
+          </div>
+        </div>
+        <div class="sett-panel" id="sp-notif-sett">
+          <div class="sett-section"><div class="sett-sh"><h3><i class="fas fa-bell"></i> إعدادات الإشعارات</h3></div>
+            <div class="sett-body">
+              <div class="sett-row"><div class="sett-row-info"><h4>عملاء جدد</h4><p>إشعار فوري عند تسجيل عميل</p></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+              <div class="sett-row"><div class="sett-row-info"><h4>صفقات جديدة</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+              <div class="sett-row"><div class="sett-row-info"><h4>شكاوي جديدة</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+              <div class="sett-row"><div class="sett-row-info"><h4>مهام متأخرة</h4></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+              <div class="sett-row"><div class="sett-row-info"><h4>ملخص يومي بالبريد</h4></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+            </div>
+          </div>
+        </div>
+        <div class="sett-panel" id="sp-system">
+          <div class="sett-section"><div class="sett-sh"><h3><i class="fas fa-sliders-h"></i> إعدادات النظام</h3></div>
+            <div class="sett-body"><div class="form-grid">
+              <div class="fgroup"><label>اسم المؤسسة</label><input class="fcontrol" value="معهد الدلتا"></div>
+              <div class="fgroup"><label>اللغة</label><select class="fcontrol"><option selected>العربية</option><option>English</option></select></div>
+              <div class="fgroup"><label>المنطقة الزمنية</label><select class="fcontrol"><option selected>القاهرة (GMT+2)</option></select></div>
+              <div class="fgroup"><label>العملة</label><select class="fcontrol"><option selected>جنيه مصري</option><option>دولار أمريكي</option></select></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="sett-panel" id="sp-about">
+          <div class="sett-section"><div class="sett-sh"><h3><i class="fas fa-info-circle"></i> عن النظام</h3></div>
+            <div class="sett-body" style="text-align:center;padding:30px 20px">
+              <h2 style="font-size:20px;font-weight:900;margin-bottom:4px">معهد الدلتا CRM</h2>
+              <p style="font-size:13px;color:var(--t3)">نظام إدارة علاقات العملاء</p>
+              <div style="display:inline-flex;align-items:center;gap:6px;margin:12px auto;background:var(--ok-l);color:var(--ok);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700"><i class="fas fa-check-circle"></i></div>
+              <div style="background:var(--p-xxl);border-radius:12px;padding:14px;border:1px solid var(--border);margin-top:12px;font-size:13px;color:var(--t2)">
+                <br>
+                <span style="color:var(--t3);font-size:11.5px"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!---start main content-->
+
+<!-- ════ NOTIFICATION PANEL ════ -->
+<div class="notif-panel" id="notif-panel">
+  <div class="np-head">
+    <h3><i class="fas fa-bell"></i> الإشعارات</h3>
+    <button class="close-btn" onclick="toggleNotifPanel()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="np-list" id="np-list"></div>
+  <div class="np-footer"><button class="btn btn-outline btn-sm" style="width:100%" onclick="navigate('notifications');toggleNotifPanel()">عرض كل الإشعارات</button></div>
+</div>
+
+<!-- ════ MODALS ════ -->
+
+<!-- Add Customer -->
+<div class="modal-overlay" id="modal-customer">
+  <div class="modal">
+    <div class="modal-head"><h3><i class="fas fa-user-plus"></i> <span id="mc-title">إضافة عميل جديد</span></h3><button class="close-btn" onclick="closeModal('modal-customer')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="fgroup"><label>الاسم الأول *</label><input class="fcontrol" id="c-fn" placeholder="أحمد"></div>
+        <div class="fgroup"><label>الاسم الأخير *</label><input class="fcontrol" id="c-ln" placeholder="محمد"></div>
+        <div class="fgroup"><label>رقم الهاتف *</label><input class="fcontrol" id="c-ph" placeholder="01XXXXXXXXX"></div>
+        <div class="fgroup"><label>البريد الإلكتروني</label><input class="fcontrol" id="c-em" placeholder="email@example.com"></div>
+        <div class="fgroup"><label>النوع</label><select class="fcontrol" id="c-tp"><option>طالب</option><option>ولي أمر</option><option>شركة</option></select></div>
+        <div class="fgroup"><label>مصدر التواصل</label><select class="fcontrol" id="c-src"><option>موقع إلكتروني</option><option>سوشيال ميديا</option><option>إحالة</option><option>إعلان</option><option>أخرى</option></select></div>
+        <div class="fgroup form-full"><label>العنوان</label><input class="fcontrol" id="c-addr" placeholder="المدينة، الحي"></div>
+        <div class="fgroup form-full"><label>ملاحظات</label><textarea class="fcontrol" id="c-notes" placeholder="ملاحظات إضافية..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-customer')">إلغاء</button><button class="btn btn-primary" onclick="saveCustomer()"><i class="fas fa-save"></i> حفظ</button></div>
+  </div>
+</div>
+
+<!-- View Customer -->
+<div class="modal-overlay" id="modal-view-customer">
+  <div class="modal modal-lg">
+    <div class="modal-head"><h3><i class="fas fa-user"></i> ملف العميل</h3><button class="close-btn" onclick="closeModal('modal-view-customer')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body" id="view-cust-body"></div>
+  </div>
+</div>
+
+<!-- Add Deal -->
+<div class="modal-overlay" id="modal-deal">
+  <div class="modal">
+    <div class="modal-head"><h3><i class="fas fa-handshake"></i> <span id="md-title">إضافة صفقة جديدة</span></h3><button class="close-btn" onclick="closeModal('modal-deal')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="fgroup form-full"><label>اسم الصفقة *</label><input class="fcontrol" id="d-title" placeholder="اسم الصفقة"></div>
+        <div class="fgroup"><label>العميل *</label><select class="fcontrol" id="d-customer"><option value="">-- اختر عميل --</option></select></div>
+        <div class="fgroup"><label>القيمة المتوقعة *</label><input class="fcontrol" id="d-value" type="number" placeholder="0"></div>
+        <div class="fgroup"><label>المرحلة</label><select class="fcontrol" id="d-stage"><option>جديدة</option><option>تفاوض</option><option>اقتراح</option><option>مكتملة</option><option>خسرنا</option></select></div>
+        <div class="fgroup"><label>احتمال الإغلاق (%)</label><input class="fcontrol" id="d-prob" type="number" min="0" max="100" placeholder="50"></div>
+        <div class="fgroup"><label>المسؤول</label><select class="fcontrol" id="d-owner"><option>رانيا المرسي</option><option>فريد عصام</option><option>ابراهيم الدسوقي</option><option>يوسف علاء</option></select></div>
+        <div class="fgroup"><label>تاريخ الإغلاق المتوقع</label><input class="fcontrol" id="d-close" type="date"></div>
+        <div class="fgroup"><label>المصدر</label><select class="fcontrol" id="d-source"><option>إحالة</option><option>موقع إلكتروني</option><option>سوشيال ميديا</option><option>إعلان</option></select></div>
+        <div class="fgroup form-full"><label>ملاحظات</label><textarea class="fcontrol" id="d-notes"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-deal')">إلغاء</button><button class="btn btn-primary" onclick="saveDeal()"><i class="fas fa-save"></i> حفظ</button></div>
+  </div>
+</div>
+
+<!-- Add Complaint -->
+<div class="modal-overlay" id="modal-complaint">
+  <div class="modal">
+    <div class="modal-head"><h3><i class="fas fa-exclamation-circle"></i> إضافة شكوى جديدة</h3><button class="close-btn" onclick="closeModal('modal-complaint')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="fgroup"><label>العميل *</label><select class="fcontrol" id="cp-cust"><option value="">-- اختر --</option></select></div>
+        <div class="fgroup"><label>الأولوية</label><select class="fcontrol" id="cp-prio"><option>منخفضة</option><option>متوسطة</option><option selected>عالية</option></select></div>
+        <div class="fgroup form-full"><label>الموضوع *</label><input class="fcontrol" id="cp-subj" placeholder="موضوع الشكوى"></div>
+        <div class="fgroup"><label>التصنيف</label><select class="fcontrol" id="cp-cat"><option>خدمة العملاء</option><option>المنتج</option><option>الدفع</option><option>التأخير</option><option>أخرى</option></select></div>
+        <div class="fgroup"><label>المسؤول</label><select class="fcontrol" id="cp-owner"><option>رانيا المرسي</option><option>فريد عصام</option><option>ابراهيم الدسوقي</option><option>يوسف علاء</option></select></div>
+        <div class="fgroup form-full"><label>التفاصيل *</label><textarea class="fcontrol" id="cp-details"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-complaint')">إلغاء</button><button class="btn btn-primary" onclick="saveComplaint()"><i class="fas fa-save"></i> حفظ</button></div>
+  </div>
+</div>
+
+<!-- Add Task -->
+<div class="modal-overlay" id="modal-task">
+  <div class="modal">
+    <div class="modal-head"><h3><i class="fas fa-clipboard-plus"></i> إضافة مهمة جديدة</h3><button class="close-btn" onclick="closeModal('modal-task')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="fgroup form-full"><label>عنوان المهمة *</label><input class="fcontrol" id="t-title" placeholder="عنوان المهمة"></div>
+        <div class="fgroup"><label>الأولوية</label><select class="fcontrol" id="t-prio"><option>منخفضة</option><option selected>متوسطة</option><option>عالية</option></select></div>
+        <div class="fgroup"><label>تاريخ الاستحقاق</label><input class="fcontrol" id="t-due" type="date"></div>
+        <div class="fgroup"><label>المكلّف *</label><select class="fcontrol" id="t-owner"><option>رانيا المرسي</option><option>فريد عصام</option><option>ابراهيم الدسوقي</option><option>يوسف علاء</option></select></div>
+        <div class="fgroup"><label>التصنيف</label><select class="fcontrol" id="t-cat"><option>متابعة عملاء</option><option>اجتماعات</option><option>تدريب</option><option>تقارير</option><option>أخرى</option></select></div>
+        <div class="fgroup form-full"><label>التفاصيل</label><textarea class="fcontrol" id="t-desc"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-task')">إلغاء</button><button class="btn btn-primary" onclick="saveTask()"><i class="fas fa-save"></i> حفظ</button></div>
+  </div>
+</div>
+
+<!-- Add User -->
+<div class="modal-overlay" id="modal-user">
+  <div class="modal">
+    <div class="modal-head"><h3><i class="fas fa-user-plus"></i> إضافة مستخدم جديد</h3><button class="close-btn" onclick="closeModal('modal-user')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="fgroup"><label>الاسم *</label><input class="fcontrol" id="u-name" placeholder="الاسم الكامل"></div>
+        <div class="fgroup"><label>البريد *</label><input class="fcontrol" id="u-email" type="email" placeholder="email@delta.edu.eg"></div>
+        <div class="fgroup"><label>الهاتف</label><input class="fcontrol" id="u-phone" placeholder="01XXXXXXXXX"></div>
+        <div class="fgroup"><label>الدور *</label><select class="fcontrol" id="u-role"><option value="employee">موظف</option><option value="supervisor">مشرف</option><option value="support">دعم فني</option><option value="admin">مدير النظام</option></select></div>
+        <div class="fgroup form-full"><label>كلمة المرور *</label><input class="fcontrol" id="u-pass" type="password" placeholder="••••••••"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal('modal-user')">إلغاء</button><button class="btn btn-primary" onclick="saveUser()"><i class="fas fa-save"></i> حفظ</button></div>
+  </div>
+</div>
+
+<div id="toast-box"></div>
+
+
+<div id="toast-box"></div>
+
+<!--start api js-->
+<script src="js/api.js"></script>
+<!--end api js-->
+<!--start min js-->
+<script src="js/min.js"></script>
+<!--end min js-->
+</body>
+</html>
